@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LANDSAFE AI - Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f1f8f5;
+        }
+
+        header {
+            background-color: #14532d;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            color: #a5d6a7;
+        }
+
+        .welcome {
+            padding: 25px 40px;
+        }
+
+        .welcome h2 {
+            color: #14532d;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;
+        }
+
+        .card {
+            background-color: white;
+            width: 220px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #1b5e20;
+        }
+
+        .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .location {
+            background: white;
+            margin: 25px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        select {
+            padding: 10px;
+            width: 250px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .safety {
+            background: #e0f2f1;
+            margin: 25px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .safety h2 {
+            color: #14532d;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .location, .safety {
+                margin: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LANDSAFE AI</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="risk.html">Risk Analysis</a>
+        <a href="map.html">Risk Map</a>
+        <a href="safety.html">Safety</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<section class="welcome">
+    <h2>Welcome to Your Dashboard!</h2>
+    <p>
+        Explore landslide risk information for
+        Northeast India.
+    </p>
+</section>
+
+<section class="summary">
+
+    <div class="card">
+        <h3>Total States</h3>
+        <p class="number">8</p>
+        <p>Northeast India</p>
+    </div>
+
+    <div class="card">
+        <h3>Risk Categories</h3>
+        <p class="number">3</p>
+        <p>Low, Medium, High</p>
+    </div>
+
+    <div class="card">
+        <h3>Monitoring</h3>
+        <p class="number">Demo</p>
+        <p>Sample information</p>
+    </div>
+
+</section>
+
+<section class="location">
+
+    <h2>Select Your Location</h2>
+
+    <p>Choose a state to view its sample risk information.</p>
+
+    <select id="state">
+        <option value="">Select State</option>
+        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+        <option value="Assam">Assam</option>
+        <option value="Manipur">Manipur</option>
+        <option value="Meghalaya">Meghalaya</option>
+        <option value="Mizoram">Mizoram</option>
+        <option value="Nagaland">Nagaland</option>
+        <option value="Sikkim">Sikkim</option>
+        <option value="Tripura">Tripura</option>
+    </select>
+
+    <br>
+
+    <button onclick="checkRisk()">Check Risk</button>
+
+    <div id="result"></div>
+
+</section>
+
+<section class="safety">
+
+    <h2>Safety Guidelines</h2>
+
+    <ul>
+        <li>Stay alert during heavy rainfall.</li>
+        <li>Avoid visiting steep slopes during unsafe conditions.</li>
+        <li>Follow official weather and disaster management updates.</li>
+        <li>Move to a safe location when authorities advise evacuation.</li>
+        <li>Keep emergency contact numbers available.</li>
+    </ul>
+
+</section>
+
+<footer>
+    <p>LANDSAFE AI | Landslide Risk Monitoring Project</p>
+    <p>Student Project - 2026</p>
+</footer>
+
+<script>
+    function checkRisk() {
+
+        var state = document.getElementById("state").value;
+        var result = document.getElementById("result");
+
+        if (state == "") {
+            result.innerHTML = "Please select a state.";
+            return;
+        }
+
+        var risk = {
+            "Arunachal Pradesh": "High",
+            "Assam": "Medium",
+            "Manipur": "Medium",
+            "Meghalaya": "High",
+            "Mizoram": "Medium",
+            "Nagaland": "Medium",
+            "Sikkim": "High",
+            "Tripura": "Low"
+        };
+
+        result.innerHTML =
+            "Selected State: " + state +
+            "<br>Sample Risk Level: " + risk[state] +
+            "<br><small>This is illustrative demo data, not a real-time warning.</small>";
+    }
+</script>
+
+</body>
+</html>
