@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LANDSAFE AI - Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+        }
+
+        .header {
+            background-color: #1b5e20;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .register-box {
+            width: 350px;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1b5e20;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #333;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #1b5e20;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        a {
+            color: #2e7d32;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>LANDSAFE AI</h1>
+        <p>Early Warning and Landslide Risk Monitoring System</p>
+    </div>
+
+    <div class="register-box">
+        <h2>Create Account</h2>
+
+        <form>
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Confirm password" required>
+
+            <button class="register-btn" type="submit">
+                Register
+            </button>
+        </form>
+
+        <p>Already registered?
+            <a href="login.html">Login here</a>
+        </p>
+    </div>
+    
+<script>
+    document.querySelector("form").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        alert("Registration Successfully Completed!");
+
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>

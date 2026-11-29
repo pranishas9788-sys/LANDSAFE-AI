@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LANDSAFE AI - Contact Us</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef7f2;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        nav a:hover {
+            color: #a5d6a7;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 35px;
+            background: #dcedc8;
+        }
+
+        .heading h2 {
+            color: #14532d;
+        }
+
+        .contact-box {
+            width: 400px;
+            max-width: 85%;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        .contact-box h2 {
+            text-align: center;
+            color: #1b5e20;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .details {
+            text-align: center;
+            margin: 30px;
+            color: #333;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LANDSAFE AI</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk.html">Risk Analysis</a>
+        <a href="safety.html">Safety</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h2>Contact Us</h2>
+    <p>We welcome your questions and suggestions.</p>
+</section>
+
+<div class="contact-box">
+
+    <h2>Send Us a Message</h2>
+
+    <form onsubmit="sendMessage(event)">
+
+        <label>Full Name</label>
+        <input type="text"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email"
+               placeholder="Enter your email" required>
+
+        <label>Subject</label>
+        <input type="text"
+               placeholder="Enter subject" required>
+
+        <label>Your Message</label>
+        <textarea placeholder="Write your message here..."
+                  required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<div class="details">
+    <h3>LANDSAFE AI Project</h3>
+    <p>Location: Northeast India</p>
+    <p>Project: Landslide Risk Awareness System</p>
+</div>
+
+<footer>
+    <p>LANDSAFE AI | Landslide Risk Monitoring Project</p>
+    <p>Student Project - 2026</p>
+</footer>
+
+<script>
+    function sendMessage(event) {
+
+        event.preventDefault();
+
+        document.getElementById("message").innerHTML =
+            "Thank you! Your message has been received in this demo.";
+
+        document.querySelector("form").reset();
+    }
+</script>
+
+</body>
+</html>

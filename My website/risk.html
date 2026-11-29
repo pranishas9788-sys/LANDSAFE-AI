@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LANDSAFE AI - Risk Analysis</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f5;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .heading h2 {
+            color: #14532d;
+        }
+
+        .analysis-box {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LANDSAFE AI</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    
+        <a href="map.html">Risk Map</a>
+        <a href="safety.html">Safety</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h2>Landslide Risk Analysis</h2>
+    <p>Select your state and location to view sample risk information.</p>
+</section>
+
+<div class="analysis-box">
+
+    <h2>Select Location</h2>
+
+    <label>Choose State</label>
+
+    <select id="state" onchange="showLocations()">
+        <option value="">Select State</option>
+        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+        <option value="Assam">Assam</option>
+        <option value="Manipur">Manipur</option>
+        <option value="Meghalaya">Meghalaya</option>
+        <option value="Mizoram">Mizoram</option>
+        <option value="Nagaland">Nagaland</option>
+        <option value="Sikkim">Sikkim</option>
+        <option value="Tripura">Tripura</option>
+    </select>
+
+    <label>Choose Location</label>
+
+    <select id="location">
+        <option value="">Select Location</option>
+    </select>
+
+    <button onclick="checkRisk()">Analyse Risk</button>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    <p>LANDSAFE AI | Risk Monitoring Project</p>
+    <p>Student Project - 2026</p>
+</footer>
+
+<script>
+
+    var locations = {
+        "Arunachal Pradesh": ["Itanagar", "Tawang", "Pasighat"],
+        "Assam": ["Guwahati", "Dima Hasao", "Silchar"],
+        "Manipur": ["Imphal", "Churachandpur", "Ukhrul"],
+        "Meghalaya": ["Shillong", "Cherrapunji", "Tura"],
+        "Mizoram": ["Aizawl", "Lunglei", "Champhai"],
+        "Nagaland": ["Kohima", "Dimapur", "Mokokchung"],
+        "Sikkim": ["Gangtok", "Namchi", "Mangan"],
+        "Tripura": ["Agartala", "Udaipur", "Dharmanagar"]
+    };
+
+    var riskData = {
+        "Itanagar": "High",
+        "Tawang": "High",
+        "Pasighat": "Medium",
+        "Guwahati": "Low",
+        "Dima Hasao": "High",
+        "Silchar": "Medium",
+        "Imphal": "Medium",
+        "Churachandpur": "High",
+        "Ukhrul": "High",
+        "Shillong": "Medium",
+        "Cherrapunji": "High",
+        "Tura": "Medium",
+        "Aizawl": "High",
+        "Lunglei": "Medium",
+        "Champhai": "High",
+        "Kohima": "High",
+        "Dimapur": "Low",
+        "Mokokchung": "Medium",
+        "Gangtok": "Medium",
+        "Namchi": "Medium",
+        "Mangan": "High",
+        "Agartala": "Low",
+        "Udaipur": "Low",
+        "Dharmanagar": "Medium"
+    };
+
+    function showLocations() {
+
+        var state = document.getElementById("state").value;
+        var location = document.getElementById("location");
+
+        location.innerHTML =
+            '<option value="">Select Location</option>';
+
+        if (state != "") {
+
+            for (var i = 0; i < locations[state].length; i++) {
+
+                var option = document.createElement("option");
+
+                option.value = locations[state][i];
+                option.text = locations[state][i];
+
+                location.appendChild(option);
+            }
+        }
+
+        document.getElementById("result").style.display = "none";
+    }
+
+    function checkRisk() {
+
+        var selectedLocation =
+            document.getElementById("location").value;
+
+        var result = document.getElementById("result");
+
+        if (selectedLocation == "") {
+            alert("Please select a location.");
+            return;
+        }
+
+        var risk = riskData[selectedLocation];
+
+        result.style.display = "block";
+
+        result.innerHTML =
+            "<h3>Risk Analysis Result</h3>" +
+            "<p>Selected Location: " + selectedLocation + "</p>" +
+            "<p>Sample Risk Level: <b>" + risk + "</b></p>" +
+            "<p>Risk Status: Illustrative demo information</p>" +
+            "<p>Follow official weather and disaster management updates.</p>";
+    }
+
+</script>
+   
+</body>
+</html>
